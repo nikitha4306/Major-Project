@@ -1,4 +1,4 @@
-# 🧠 Smart Mental Health Assistant (Machine Learning Project)
+## 🧠 Smart Mental Health Assistant (Machine Learning Project)
 
 ## 📌 Problem Statement
 
@@ -6,16 +6,12 @@ Mental health issues like **Depression, Anxiety, and Stress** are increasing rap
 
 👉 This project provides a **web-based solution** to analyze mental health using a questionnaire and machine learning techniques.
 
----
-
-## 🎯 Project Objective
+ ## 🎯 Project Objective
 
 * Detect mental health conditions early
 * Provide quick and automated analysis
 * Help users understand their mental state
 * Promote awareness about mental health
-
----
 
 ## 🚀 Features
 
@@ -78,10 +74,10 @@ python app.py
 
 ## 👩‍💻 Team Members
 
-* **Nikitha (Team Leader)** – Full-stack development, ML integration, project management
-* Member 2 – Frontend development and UI design
-* Member 3 – Backend development and database handling
-* Member 4 – Data preprocessing and model training
+* **Nikitha (Team Leader)** 
+* **Sreshta** 
+* **Preethi**  
+* **Gopi Chandu**  
 
 ---
 
