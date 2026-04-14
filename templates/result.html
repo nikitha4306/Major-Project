@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% set lvl_grad = {
+  "Normal":          "linear-gradient(135deg,#10b981,#34d399)",
+  "Mild":            "linear-gradient(135deg,#f59e0b,#fbbf24)",
+  "Moderate":        "linear-gradient(135deg,#f97316,#fb923c)",
+  "Severe":          "linear-gradient(135deg,#ef4444,#f87171)",
+  "Extremely Severe":"linear-gradient(135deg,#dc2626,#ef4444)"
+} %}
+{% set lvl_icon = {
+  "Normal":"✅","Mild":"🟡","Moderate":"🟠","Severe":"🔴","Extremely Severe":"🚨"
+} %}
+{% set lvl_chip = {
+  "Normal":"chip-normal","Mild":"chip-mild","Moderate":"chip-moderate",
+  "Severe":"chip-severe","Extremely Severe":"chip-extreme"
+} %}
+{% set lvl_pct = {
+  "Normal":8,"Mild":30,"Moderate":55,"Severe":78,"Extremely Severe":98
+} %}
+
+<div class="page page-sm" style="padding-top:3rem;">
+
+  <!-- Hero -->
+  <div class="au" style="text-align:center;margin-bottom:3rem;">
+    <div style="font-size:3rem;margin-bottom:0.75rem;animation:popIn 0.6s ease both;">🧠</div>
+    <div class="page-eyebrow">Assessment Complete</div>
+    <h1 class="page-title">Your Results</h1>
+    <p style="color:var(--text2);font-size:0.9rem;">Analysed by our MLP model — based on your DASS-21 responses</p>
+  </div>
+
+  <!-- Score cards -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-bottom:1.5rem;">
+    {% for key, data in results.items() %}
+    {% set grad = lvl_grad.get(data.level,"linear-gradient(135deg,#94a3b8,#cbd5e1)") %}
+    <div class="card au d{{ loop.index }}" style="overflow:hidden;text-align:center;">
+      <div style="padding:1.5rem 1rem 1.25rem;background:{{ grad }};">
+        <div style="font-size:2rem;margin-bottom:0.3rem;">{{ lvl_icon.get(data.level,"ℹ") }}</div>
+        <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.75);margin-bottom:0.25rem;">{{ key }}</div>
+        <div style="font-family:var(--font-head);font-size:1.35rem;font-weight:700;color:#fff;">{{ data.level }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Gauge bars -->
+  <div class="card au d4" style="padding:1.75rem 2rem;margin-bottom:1.5rem;">
+    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem;">Score Visualisation</div>
+    {% for key, data in results.items() %}
+    {% set grad = lvl_grad.get(data.level,"linear-gradient(135deg,#94a3b8,#cbd5e1)") %}
+    {% set pct  = lvl_pct.get(data.level, 0) %}
+    <div style="margin-bottom:{{ '0' if loop.last else '1.1rem' }};">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+        <span style="font-weight:700;font-size:0.88rem;color:var(--text);">{{ key }}</span>
+        <span class="chip {{ lvl_chip.get(data.level,'') }}">{{ data.level }}</span>
+      </div>
+      <div style="height:10px;background:var(--border);border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:{{ pct }}%;background:{{ grad }};border-radius:999px;transition:width 1.2s cubic-bezier(.22,1,.36,1);"></div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Recommendations -->
+  <div style="display:flex;flex-direction:column;gap:0.8rem;margin-bottom:2rem;">
+    {% for key, data in results.items() %}
+    {% set grad = lvl_grad.get(data.level,"linear-gradient(135deg,#94a3b8,#cbd5e1)") %}
+    <div class="au d{{ loop.index + 4 }}" style="display:flex;gap:1rem;padding:1.25rem 1.5rem;background:#fff;border:1.5px solid var(--border);border-radius:14px;box-shadow:var(--shadow);">
+      <div style="width:4px;border-radius:99px;background:{{ grad }};flex-shrink:0;"></div>
+      <div>
+        <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.4rem;">
+          <span style="font-family:var(--font-head);font-weight:700;font-size:0.95rem;color:var(--text);">{{ key }}</span>
+          <span class="chip {{ lvl_chip.get(data.level,'') }}">{{ data.level }}</span>
+        </div>
+        <p style="font-size:0.84rem;color:var(--text2);line-height:1.65;margin:0;">{{ data.tip }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Action row -->
+  <div class="au" style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem;">
+    <a href="/report"    class="btn btn-primary">📄 Download Report</a>
+    <a href="/analytics" class="btn btn-outline">📊 Analytics</a>
+    <a href="/wellness"  class="btn btn-outline">🌿 Wellness Tips</a>
+    <a href="/history"   class="btn btn-outline">📋 History</a>
+    <form action="/start" method="POST" style="margin:0;">
+      <button type="submit" class="btn btn-outline">🔄 Retake</button>
+    </form>
+  </div>
+
+  <!-- Disclaimer -->
+  <div style="padding:1rem 1.5rem;background:rgba(245,158,11,0.06);border:1.5px solid rgba(245,158,11,0.2);border-radius:12px;display:flex;gap:0.75rem;align-items:flex-start;">
+    <span>⚠️</span>
+    <p style="color:var(--text2);font-size:0.79rem;line-height:1.6;margin:0;">
+      This is a screening tool only and <strong>does not</strong> constitute a clinical diagnosis.
+      Please consult a mental health professional for a proper evaluation.
+      <a href="/wellness" style="color:var(--violet);font-weight:600;text-decoration:none;">Get support →</a>
+    </p>
+  </div>
+
+</div>
+{% endblock %}

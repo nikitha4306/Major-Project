@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page">
+
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem;" class="au">
+    <div>
+      <div class="page-eyebrow">📋 Admin — History</div>
+      <h1 class="page-title">Assessment <span class="grad">History</span></h1>
+      <p class="page-sub" style="margin-bottom:0;">All user assessments — name, age & results</p>
+    </div>
+    {% if history %}
+    <form action="/history/clear" method="POST" style="margin-top:1.25rem;">
+      <button type="submit" class="btn btn-danger" onclick="return confirm('Clear all history?')">🗑 Clear All</button>
+    </form>
+    {% endif %}
+  </div>
+
+  {% if history %}
+  {% set lvl_grad = {
+    "Normal":"linear-gradient(135deg,#10b981,#34d399)",
+    "Mild":"linear-gradient(135deg,#f59e0b,#fbbf24)",
+    "Moderate":"linear-gradient(135deg,#f97316,#fb923c)",
+    "Severe":"linear-gradient(135deg,#ef4444,#f87171)",
+    "Extremely Severe":"linear-gradient(135deg,#dc2626,#ef4444)"
+  } %}
+  {% set lvl_chip = {"Normal":"chip-normal","Mild":"chip-mild","Moderate":"chip-moderate","Severe":"chip-severe","Extremely Severe":"chip-extreme"} %}
+  {% set lvl_icon = {"Normal":"✅","Mild":"🟡","Moderate":"🟠","Severe":"🔴","Extremely Severe":"🚨"} %}
+
+  <!-- Summary stats -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;">
+    {% for label, value, col in [
+      ("Total Tests",       history|length,                    "#7c3aed"),
+      ("Latest Stress",     history[-1].results.Stress,        "#7c3aed"),
+      ("Latest Anxiety",    history[-1].results.Anxiety,       "#06b6d4"),
+      ("Latest Depression", history[-1].results.Depression,    "#f59e0b")
+    ] %}
+    <div class="card au d{{ loop.index }}" style="text-align:center;padding:1.25rem 0.75rem;">
+      <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;">{{ label }}</div>
+      <div style="font-family:var(--font-head);font-size:{% if loop.index==1 %}2rem{% else %}1rem{% endif %};font-weight:700;color:{{ col }};">{{ value }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- History cards -->
+  <div style="display:flex;flex-direction:column;gap:0.9rem;">
+    {% for entry in history|reverse %}
+    {% set num = history|length - loop.index0 %}
+    <div class="card au" style="animation-delay:{{ loop.index * 0.04 }}s;padding:0;overflow:hidden;display:flex;align-items:stretch;">
+
+      <!-- Number strip -->
+      <div style="width:72px;background:var(--grad-hero);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
+        <div style="font-family:var(--font-head);font-size:1.4rem;font-weight:700;color:#fff;">#{{ num }}</div>
+      </div>
+
+      <!-- Content -->
+      <div style="padding:1.1rem 1.5rem;flex:1;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+
+        <!-- Name + Age + Date -->
+        <div style="min-width:160px;">
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.2rem;flex-wrap:wrap;">
+            <span style="font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--text);">
+              {{ entry.name if entry.name else "Anonymous" }}
+            </span>
+            {% if entry.age %}
+            <span style="padding:0.1rem 0.55rem;background:rgba(124,58,237,0.1);color:var(--violet);border-radius:6px;font-size:0.72rem;font-weight:700;">Age {{ entry.age }}</span>
+            {% endif %}
+          </div>
+          <div style="font-size:0.78rem;color:var(--text3);">{{ entry.date }}</div>
+        </div>
+
+        <!-- Results -->
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap;flex:1;">
+          {% for key in ["Stress","Anxiety","Depression"] %}
+          {% set level = entry.results[key] %}
+          <div>
+            <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.35rem;">{{ key }}</div>
+            <span class="chip {{ lvl_chip.get(level,'') }}">{{ level }}</span>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Overall -->
+        {% set worst = "Normal" %}
+        {% if "Extremely Severe" in entry.results.values() %}{% set worst="Extremely Severe" %}
+        {% elif "Severe" in entry.results.values() %}{% set worst="Severe" %}
+        {% elif "Moderate" in entry.results.values() %}{% set worst="Moderate" %}
+        {% elif "Mild" in entry.results.values() %}{% set worst="Mild" %}
+        {% endif %}
+        <div style="text-align:center;flex-shrink:0;">
+          <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.3rem;">Overall</div>
+          <div style="font-size:1.5rem;">{{ lvl_icon.get(worst,"ℹ") }}</div>
+        </div>
+
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <div class="card" style="text-align:center;padding:5rem 2rem;">
+    <div style="font-size:4rem;margin-bottom:1rem;">📭</div>
+    <h3 style="font-family:var(--font-head);font-size:1.5rem;margin-bottom:0.5rem;">No history yet</h3>
+    <p style="color:var(--text2);margin-bottom:2rem;">No assessments have been completed yet.</p>
+    <a href="/" class="btn btn-primary">← Go to Home</a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

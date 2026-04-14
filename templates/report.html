@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% set lvl_grad = {
+  "Normal":"linear-gradient(135deg,#10b981,#34d399)",
+  "Mild":"linear-gradient(135deg,#f59e0b,#fbbf24)",
+  "Moderate":"linear-gradient(135deg,#f97316,#fb923c)",
+  "Severe":"linear-gradient(135deg,#ef4444,#f87171)",
+  "Extremely Severe":"linear-gradient(135deg,#dc2626,#ef4444)"
+} %}
+{% set lvl_icon = {"Normal":"✅","Mild":"🟡","Moderate":"🟠","Severe":"🔴","Extremely Severe":"🚨"} %}
+{% set lvl_chip = {"Normal":"chip-normal","Mild":"chip-mild","Moderate":"chip-moderate","Severe":"chip-severe","Extremely Severe":"chip-extreme"} %}
+{% set lvl_pct  = {"Normal":8,"Mild":30,"Moderate":55,"Severe":78,"Extremely Severe":98} %}
+
+<div class="page page-sm" style="padding-top:3rem;" id="rpt">
+
+  <!-- Top bar -->
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem;" class="au no-print">
+    <div>
+      <div class="page-eyebrow">📄 Module 4</div>
+      <h1 class="page-title">Assessment <span class="grad">Report</span></h1>
+      <p class="page-sub" style="margin-bottom:0;">{{ result.date }}</p>
+    </div>
+    <div style="display:flex;gap:0.75rem;margin-top:1.25rem;">
+      <button onclick="window.print()" class="btn btn-primary">🖨 Print / Save as PDF</button>
+      <a href="/history" class="btn btn-outline">← Back</a>
+    </div>
+  </div>
+
+  <!-- Report header -->
+  <div class="card au d1" style="padding:0;overflow:hidden;margin-bottom:1.5rem;border:none;box-shadow:var(--shadow-lg);">
+    <div style="padding:2.5rem;background:var(--grad-hero);text-align:center;">
+      <div style="font-size:3rem;margin-bottom:0.75rem;animation:popIn 0.6s ease both;">🧠</div>
+      <h2 style="font-family:var(--font-head);font-size:2rem;font-weight:700;color:#fff;letter-spacing:-0.02em;margin-bottom:0.35rem;">MindScan Report</h2>
+      <p style="color:rgba(255,255,255,0.8);font-size:0.88rem;margin-bottom:0.2rem;">DASS-21 Adaptive Assessment — MLP Model Prediction</p>
+      <p style="color:rgba(255,255,255,0.65);font-size:0.8rem;">Generated: {{ result.date }}</p>
+    </div>
+  </div>
+
+  <!-- Score cards -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;">
+    {% for key in ["Stress","Anxiety","Depression"] %}
+    {% set level = result.results[key] %}
+    {% set grad  = lvl_grad.get(level,"linear-gradient(135deg,#94a3b8,#cbd5e1)") %}
+    <div class="card au d{{ loop.index }}" style="overflow:hidden;text-align:center;">
+      <div style="padding:1.75rem 1rem 1.5rem;background:{{ grad }};">
+        <div style="font-size:2rem;margin-bottom:0.4rem;">{{ lvl_icon.get(level,"ℹ") }}</div>
+        <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.75);margin-bottom:0.3rem;">{{ key }}</div>
+        <div style="font-family:var(--font-head);font-size:1.4rem;font-weight:700;color:#fff;">{{ level }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Gauge bars -->
+  <div class="card au d4" style="padding:1.75rem 2rem;margin-bottom:1.5rem;">
+    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem;">Score Levels</div>
+    {% for key in ["Stress","Anxiety","Depression"] %}
+    {% set level = result.results[key] %}
+    {% set grad  = lvl_grad.get(level,"linear-gradient(135deg,#94a3b8,#cbd5e1)") %}
+    {% set pct   = lvl_pct.get(level,0) %}
+    <div style="margin-bottom:{{ '0' if loop.last else '1.1rem' }};">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+        <span style="font-weight:700;font-size:0.88rem;color:var(--text);">{{ key }}</span>
+        <span class="chip {{ lvl_chip.get(level,'') }}">{{ level }}</span>
+      </div>
+      <div style="height:10px;background:var(--border);border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:{{ pct }}%;background:{{ grad }};border-radius:999px;"></div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Recommendations -->
+  <div class="card au d5" style="padding:1.5rem 2rem;margin-bottom:1.5rem;">
+    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem;">Personalised Recommendations</div>
+    <div style="display:flex;flex-direction:column;gap:0.85rem;">
+      {% for key in ["Stress","Anxiety","Depression"] %}
+      {% set level = result.results[key] %}
+      {% set grad  = lvl_grad.get(level,"linear-gradient(135deg,#94a3b8,#cbd5e1)") %}
+      <div style="display:flex;gap:1rem;padding:1.1rem 1.25rem;background:var(--bg);border-radius:12px;border:1.5px solid var(--border);">
+        <div style="width:4px;border-radius:99px;background:{{ grad }};flex-shrink:0;"></div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.55rem;margin-bottom:0.35rem;">
+            <span style="font-size:1rem;">{{ lvl_icon.get(level,"ℹ") }}</span>
+            <span style="font-family:var(--font-head);font-weight:700;font-size:0.9rem;color:var(--text);">{{ key }}</span>
+            <span class="chip {{ lvl_chip.get(level,'') }}">{{ level }}</span>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text2);line-height:1.65;margin:0;">{{ recommendations[level] }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Model info card -->
+  <div class="card au" style="padding:1.25rem 1.75rem;margin-bottom:1.5rem;display:flex;gap:1rem;align-items:center;background:rgba(124,58,237,0.04);border-color:rgba(124,58,237,0.2);">
+    <div style="width:42px;height:42px;border-radius:10px;background:var(--grad-hero);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;box-shadow:0 3px 12px rgba(124,58,237,0.3);">🤖</div>
+    <div>
+      <div style="font-family:var(--font-head);font-weight:700;font-size:0.9rem;color:var(--text);margin-bottom:0.2rem;">Prediction Engine — MLP Model</div>
+      <p style="font-size:0.8rem;color:var(--text2);margin:0;line-height:1.6;">Results generated using the <strong style="color:var(--violet);">Multi-Layer Perceptron (MLP)</strong> classifier — selected as the best-accuracy model from our comparative machine learning study on the DASS-21 dataset.</p>
+    </div>
+  </div>
+
+  <!-- Disclaimer -->
+  <div style="padding:1.1rem 1.5rem;background:rgba(245,158,11,0.06);border:1.5px solid rgba(245,158,11,0.22);border-radius:12px;display:flex;gap:0.75rem;" class="au">
+    <span style="flex-shrink:0;margin-top:0.05rem;">⚠️</span>
+    <p style="color:var(--text2);font-size:0.79rem;line-height:1.65;margin:0;">
+      <strong style="color:#d97706;">Disclaimer:</strong> This report is generated by an AI screening tool based on the DASS-21 questionnaire and is for <strong>informational purposes only</strong>. It does not constitute a clinical diagnosis. Please consult a licensed mental health professional for personalised evaluation and treatment.
+    </p>
+  </div>
+
+</div>
+
+<style>
+@media print{
+  nav,footer,.no-print{display:none!important}
+  body{background:#fff!important;color:#111!important}
+  body::before,body::after{display:none!important}
+  .card{background:#f9f9f9!important;border:1px solid #ddd!important;box-shadow:none!important}
+  :root{--bg:#f5f5f5;--card:#f9f9f9;--border:#ddd;--text:#111;--text2:#444;--text3:#666;--muted:#888}
+  .au{animation:none!important;opacity:1!important;transform:none!important}
+  .page{padding:1rem 0!important}
+}
+</style>
+{% endblock %}

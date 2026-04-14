@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page">
+
+  <div class="au">
+    <div class="page-eyebrow">📊 Module 1</div>
+    <h1 class="page-title">Analytics <span class="grad">Dashboard</span></h1>
+    <p class="page-sub">Visual trends of your mental health scores across all assessments</p>
+  </div>
+
+  {% if history %}
+
+  {% set lv = {"Normal":0,"Mild":1,"Moderate":2,"Severe":3,"Extremely Severe":4} %}
+  {% set latest = history[-1] %}
+
+  <!-- KPI Cards -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;">
+    <div class="card au d1" style="text-align:center;padding:1.4rem 1rem;border-top:3px solid var(--violet);">
+      <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem;">Total Tests</div>
+      <div style="font-family:var(--font-head);font-size:2rem;font-weight:700;background:var(--grad-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">{{ history|length }}</div>
+    </div>
+    {% for key, grad, col in [("Stress","var(--grad-violet)","#7c3aed"),("Anxiety","linear-gradient(135deg,#06b6d4,#3b82f6)","#06b6d4"),("Depression","var(--grad-warm)","#f59e0b")] %}
+    <div class="card au d{{ loop.index + 1 }}" style="text-align:center;padding:1.4rem 1rem;border-top:3px solid {{ col }};">
+      <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem;">{{ key }}</div>
+      <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:700;color:{{ col }};">{{ latest.results[key] }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Line chart -->
+  <div class="card card-vivid au d3" style="padding:1.75rem 2rem;margin-bottom:1.5rem;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
+      <div>
+        <div style="font-family:var(--font-head);font-weight:700;font-size:1.05rem;color:var(--text);">Score Trend Over Time</div>
+        <div style="font-size:0.78rem;color:var(--text3);">All {{ history|length }} assessments</div>
+      </div>
+      <div style="display:flex;gap:1.25rem;">
+        {% for label, col in [("Stress","#7c3aed"),("Anxiety","#06b6d4"),("Depression","#f59e0b")] %}
+        <div style="display:flex;align-items:center;gap:0.4rem;">
+          <div style="width:12px;height:3px;border-radius:99px;background:{{ col }};"></div>
+          <span style="font-size:0.75rem;font-weight:600;color:var(--text2);">{{ label }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <canvas id="lineChart" height="90"></canvas>
+  </div>
+
+  <!-- Radar + Bar -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+    <div class="card au d4" style="padding:1.5rem 1.75rem;">
+      <div style="font-family:var(--font-head);font-weight:700;font-size:0.95rem;color:var(--text);margin-bottom:1.25rem;">Latest — Radar</div>
+      <canvas id="radarChart" height="180"></canvas>
+    </div>
+    <div class="card au d5" style="padding:1.5rem 1.75rem;">
+      <div style="font-family:var(--font-head);font-weight:700;font-size:0.95rem;color:var(--text);margin-bottom:1.25rem;">Latest — Score Levels</div>
+      <canvas id="barChart" height="180"></canvas>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="card au d6" style="padding:0;overflow:hidden;">
+    <div style="padding:1.1rem 1.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+      <div style="font-family:var(--font-head);font-weight:700;font-size:0.95rem;color:var(--text);">All Assessments</div>
+      <a href="/history" style="font-size:0.8rem;font-weight:600;color:var(--violet);text-decoration:none;">View full history →</a>
+    </div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">
+            <th style="padding:0.7rem 1.75rem;text-align:left;border-bottom:1px solid var(--border);">#</th>
+            <th style="padding:0.7rem 1rem;text-align:left;border-bottom:1px solid var(--border);">Date</th>
+            <th style="padding:0.7rem 1rem;text-align:center;border-bottom:1px solid var(--border);">Stress</th>
+            <th style="padding:0.7rem 1rem;text-align:center;border-bottom:1px solid var(--border);">Anxiety</th>
+            <th style="padding:0.7rem 1rem;text-align:center;border-bottom:1px solid var(--border);">Depression</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% set lv_chip = {"Normal":"chip-normal","Mild":"chip-mild","Moderate":"chip-moderate","Severe":"chip-severe","Extremely Severe":"chip-extreme"} %}
+          {% for entry in history|reverse %}
+          <tr style="{% if not loop.last %}border-bottom:1px solid var(--border);{% endif %}">
+            <td style="padding:0.8rem 1.75rem;font-size:0.85rem;color:var(--text3);">{{ history|length - loop.index0 }}</td>
+            <td style="padding:0.8rem 1rem;font-size:0.82rem;color:var(--text2);">{{ entry.date }}</td>
+            {% for key in ["Stress","Anxiety","Depression"] %}
+            <td style="padding:0.8rem 1rem;text-align:center;">
+              <span class="chip {{ lv_chip.get(entry.results[key],'') }}">{{ entry.results[key] }}</span>
+            </td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% else %}
+  <div class="card" style="text-align:center;padding:5rem 2rem;" class="au d2">
+    <div style="font-size:4rem;margin-bottom:1rem;">📊</div>
+    <h3 style="font-family:var(--font-head);font-size:1.5rem;margin-bottom:0.5rem;">No data yet</h3>
+    <p style="color:var(--text2);margin-bottom:2rem;">Complete your first assessment to start seeing your analytics.</p>
+    <form action="/start" method="POST"><button type="submit" class="btn btn-primary">▶ Take Assessment</button></form>
+  </div>
+  {% endif %}
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const hist = {{ history|tojson }};
+const lv = {"Normal":0,"Mild":1,"Moderate":2,"Severe":3,"Extremely Severe":4};
+const lvLabel = ["Normal","Mild","Moderate","Severe","Ext. Severe"];
+
+if(hist.length > 0){
+  const labels = hist.map((_,i)=>`#${i+1}`);
+  const S = hist.map(h=>lv[h.results.Stress]??0);
+  const A = hist.map(h=>lv[h.results.Anxiety]??0);
+  const D = hist.map(h=>lv[h.results.Depression]??0);
+
+  Chart.defaults.font.family = 'Plus Jakarta Sans, sans-serif';
+  Chart.defaults.color = '#8b85c1';
+  Chart.defaults.borderColor = '#e8e4ff';
+
+  // Line
+  new Chart(document.getElementById('lineChart'),{
+    type:'line',
+    data:{labels,datasets:[
+      {label:'Stress',    data:S,borderColor:'#7c3aed',backgroundColor:'rgba(124,58,237,0.07)',tension:0.4,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:'#7c3aed',fill:true,borderWidth:2.5},
+      {label:'Anxiety',   data:A,borderColor:'#06b6d4',backgroundColor:'rgba(6,182,212,0.07)',tension:0.4,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:'#06b6d4',fill:true,borderWidth:2.5},
+      {label:'Depression',data:D,borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,0.07)',tension:0.4,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:'#f59e0b',fill:true,borderWidth:2.5},
+    ]},
+    options:{
+      responsive:true,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.dataset.label}: ${lvLabel[ctx.parsed.y]||ctx.parsed.y}`}}},
+      scales:{
+        y:{min:0,max:4,ticks:{callback:v=>lvLabel[v]||'',font:{size:11}},grid:{color:'#e8e4ff'}},
+        x:{grid:{color:'#e8e4ff'}}
+      }
+    }
+  });
+
+  const lat = hist[hist.length-1];
+  const latData = [lv[lat.results.Stress]??0, lv[lat.results.Anxiety]??0, lv[lat.results.Depression]??0];
+
+  // Radar
+  new Chart(document.getElementById('radarChart'),{
+    type:'radar',
+    data:{
+      labels:['Stress','Anxiety','Depression'],
+      datasets:[{label:'Score',data:latData,
+        borderColor:'#7c3aed',backgroundColor:'rgba(124,58,237,0.12)',
+        pointBackgroundColor:'#ec4899',pointRadius:6,borderWidth:2.5}]
+    },
+    options:{
+      responsive:true,
+      scales:{r:{min:0,max:4,ticks:{display:false},grid:{color:'#e8e4ff'},pointLabels:{color:'#4c4780',font:{size:13,weight:'600'}}}},
+      plugins:{legend:{display:false}}
+    }
+  });
+
+  // Bar
+  new Chart(document.getElementById('barChart'),{
+    type:'bar',
+    data:{
+      labels:['Stress','Anxiety','Depression'],
+      datasets:[{label:'Level',data:latData,
+        backgroundColor:['rgba(124,58,237,0.7)','rgba(6,182,212,0.7)','rgba(245,158,11,0.7)'],
+        borderColor:['#7c3aed','#06b6d4','#f59e0b'],
+        borderWidth:2,borderRadius:10,borderSkipped:false}]
+    },
+    options:{
+      responsive:true,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${lvLabel[ctx.parsed.y]||ctx.parsed.y}`}}},
+      scales:{
+        y:{min:0,max:4,ticks:{callback:v=>lvLabel[v]||'',font:{size:11}},grid:{color:'#e8e4ff'}},
+        x:{grid:{display:false}}
+      }
+    }
+  });
+}
+</script>
+{% endblock %}

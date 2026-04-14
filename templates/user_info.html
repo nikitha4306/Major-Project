@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page page-sm" style="display:flex;align-items:center;justify-content:center;min-height:80vh;">
+  <div class="card card-vivid au" style="padding:3rem 2.5rem;width:100%;max-width:480px;">
+
+    <div style="text-align:center;margin-bottom:2rem;">
+      <div style="font-size:3rem;margin-bottom:0.5rem;">👤</div>
+      <div class="page-eyebrow">Before We Begin</div>
+      <h1 class="page-title" style="font-size:1.9rem;">Tell us about <span class="grad">yourself</span></h1>
+      <p style="color:var(--text2);font-size:0.88rem;">This stays on your device and helps personalise your report.</p>
+    </div>
+
+    {% if error %}
+    <div style="background:rgba(239,68,68,0.08);border:1.5px solid rgba(239,68,68,0.25);border-radius:var(--r2);padding:0.75rem 1rem;margin-bottom:1.25rem;color:#dc2626;font-size:0.85rem;font-weight:600;">
+      ⚠️ {{ error }}
+    </div>
+    {% endif %}
+
+    <form action="/user-info" method="POST">
+      <div style="margin-bottom:1.25rem;">
+        <label style="display:block;font-weight:700;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text2);margin-bottom:0.5rem;">Your Name</label>
+        <input type="text" name="name" placeholder="e.g. Priya Sharma" required
+          style="width:100%;padding:0.75rem 1rem;border-radius:var(--r2);border:2px solid var(--border2);background:var(--off);font-family:var(--font-body);font-size:0.95rem;color:var(--text);outline:none;transition:border-color 0.2s;"
+          onfocus="this.style.borderColor='var(--violet)'" onblur="this.style.borderColor='var(--border2)'"/>
+      </div>
+
+      <div style="margin-bottom:2rem;">
+        <label style="display:block;font-weight:700;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text2);margin-bottom:0.5rem;">Your Age</label>
+        <input type="number" name="age" placeholder="e.g. 24" min="5" max="120" required
+          style="width:100%;padding:0.75rem 1rem;border-radius:var(--r2);border:2px solid var(--border2);background:var(--off);font-family:var(--font-body);font-size:0.95rem;color:var(--text);outline:none;transition:border-color 0.2s;"
+          onfocus="this.style.borderColor='var(--violet)'" onblur="this.style.borderColor='var(--border2)'"/>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:0.85rem;">
+        Start Assessment →
+      </button>
+    </form>
+
+    <a href="/" style="display:block;text-align:center;margin-top:1rem;color:var(--muted);font-size:0.82rem;text-decoration:none;">← Back to Home</a>
+  </div>
+</div>
+{% endblock %}

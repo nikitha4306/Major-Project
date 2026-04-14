@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page page-sm" style="padding-top:3.5rem;">
+
+  <!-- Top label -->
+  <div class="au" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:0.75rem;">
+    <div style="display:flex;align-items:center;gap:0.6rem;">
+      <div style="width:32px;height:32px;border-radius:8px;background:var(--grad-hero);display:flex;align-items:center;justify-content:center;font-size:0.85rem;box-shadow:0 3px 10px rgba(124,58,237,0.3);">🧠</div>
+      <span style="font-size:0.82rem;font-weight:600;color:var(--text2);">DASS-21 Adaptive Test</span>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="au d1" style="margin-bottom:2.5rem;">
+    <div style="height:8px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:0.6rem;">
+      <div style="height:100%;width:{{ progress }}%;background:var(--grad-hero);border-radius:999px;transition:width 0.6s cubic-bezier(.22,1,.36,1);"></div>
+    </div>
+    <div style="display:flex;gap:0.3rem;">
+      {% for i in range(total) %}
+      <div style="flex:1;height:4px;border-radius:999px;background:{% if i < current_num - 1 %}var(--violet){% elif i == current_num - 1 %}var(--grad-hero){% else %}var(--border){% endif %};transition:background 0.3s;"></div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Question card -->
+  <form action="/question" method="POST" id="qform">
+    <input type="hidden" name="qid" value="{{ qid }}"/>
+
+    <div class="card card-vivid au d2" style="padding:2rem 2.25rem;margin-bottom:1.5rem;border-top:4px solid transparent;border-image:var(--grad-hero) 1;">
+      <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.65rem;">
+        Past week · Q{{ current_num }}
+      </div>
+      <h2 style="font-family:var(--font-head);font-size:1.65rem;font-weight:700;color:var(--text);line-height:1.3;letter-spacing:-0.02em;">
+        {{ question }}
+      </h2>
+    </div>
+
+    <!-- Answer options -->
+    <div style="display:flex;flex-direction:column;gap:0.65rem;margin-bottom:2rem;" class="au d3">
+      {% for score, emoji, label, grad in [
+        (0,"😌","Did not apply to me at all","linear-gradient(135deg,#10b981,#06b6d4)"),
+        (1,"🙂","Applied to me some of the time","linear-gradient(135deg,#f59e0b,#fbbf24)"),
+        (2,"😟","Applied to me a considerable degree","linear-gradient(135deg,#f97316,#fb923c)"),
+        (3,"😰","Applied to me most of the time","linear-gradient(135deg,#ef4444,#f43f5e)")
+      ] %}
+      <label class="opt" data-grad="{{ grad }}" style="display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:#fff;border:2px solid var(--border);border-radius:14px;cursor:pointer;transition:all 0.22s;user-select:none;">
+        <input type="radio" name="score" value="{{ score }}" style="display:none;" onchange="pick(this)"/>
+        <div class="opt-icon" style="width:42px;height:42px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:all 0.22s;flex-shrink:0;">{{ emoji }}</div>
+        <span class="opt-text" style="font-size:0.92rem;font-weight:600;color:var(--text2);transition:color 0.2s;flex:1;">{{ label }}</span>
+        <div class="opt-check" style="width:22px;height:22px;border-radius:50%;border:2px solid var(--border2);transition:all 0.22s;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.7rem;"></div>
+      </label>
+      {% endfor %}
+    </div>
+
+    <div class="au d4" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <p style="font-size:0.78rem;color:var(--muted);">Answer based on your first impression — no right or wrong answers.</p>
+      <button type="submit" class="btn btn-primary" id="nxt" disabled style="opacity:0.35;cursor:not-allowed;">
+        {% if current_num >= total %}Finish ✓{% else %}Next →{% endif %}
+      </button>
+    </div>
+  </form>
+
+</div>
+<script>
+function pick(radio){
+  document.querySelectorAll('.opt').forEach(l=>{
+    l.style.borderColor='var(--border)';
+    l.style.background='#fff';
+    l.style.transform='';
+    l.querySelector('.opt-icon').style.background='var(--bg)';
+    l.querySelector('.opt-text').style.color='var(--text2)';
+    const c=l.querySelector('.opt-check');
+    c.style.background='transparent';c.style.borderColor='var(--border2)';c.innerHTML='';
+  });
+  const lbl=radio.closest('.opt');
+  const grad=lbl.dataset.grad;
+  lbl.style.borderColor='var(--violet)';
+  lbl.style.background='rgba(124,58,237,0.04)';
+  lbl.style.transform='translateY(-1px)';
+  lbl.querySelector('.opt-icon').style.background='rgba(124,58,237,0.1)';
+  lbl.querySelector('.opt-text').style.color='var(--violet)';
+  const c=lbl.querySelector('.opt-check');
+  c.style.background='var(--grad-hero)';c.style.borderColor='transparent';c.innerHTML='✓';c.style.color='#fff';
+  const btn=document.getElementById('nxt');
+  btn.disabled=false;btn.style.opacity='1';btn.style.cursor='pointer';
+}
+</script>
+{% endblock %}

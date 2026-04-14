@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>MindScan – Mental Health Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --white:   #ffffff;
+  --off:     #f8f7ff;
+  --bg:      #f2f0ff;
+  --card:    #ffffff;
+  --border:  #e8e4ff;
+  --border2: #d5cfff;
+  --violet:  #7c3aed;
+  --violet2: #6d28d9;
+  --pink:    #ec4899;
+  --coral:   #f97316;
+  --cyan:    #06b6d4;
+  --green:   #10b981;
+  --amber:   #f59e0b;
+  --red:     #ef4444;
+  --grad-hero:   linear-gradient(135deg,#7c3aed 0%,#ec4899 50%,#f97316 100%);
+  --grad-violet: linear-gradient(135deg,#7c3aed,#6d28d9);
+  --grad-pink:   linear-gradient(135deg,#ec4899,#f97316);
+  --grad-cyan:   linear-gradient(135deg,#06b6d4,#10b981);
+  --grad-warm:   linear-gradient(135deg,#f59e0b,#f97316);
+  --text:   #1e1b4b;
+  --text2:  #4c4780;
+  --text3:  #8b85c1;
+  --muted:  #a5a0d4;
+  --font-head: 'Fraunces', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --r:  18px;
+  --r2: 12px;
+  --shadow: 0 4px 24px rgba(124,58,237,0.10);
+  --shadow-lg: 0 12px 48px rgba(124,58,237,0.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
+  line-height:1.7;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before,body::after{
+  content:'';position:fixed;border-radius:50%;
+  filter:blur(100px);pointer-events:none;z-index:0;
+  animation:blobMove 12s ease-in-out infinite alternate;
+}
+body::before{width:600px;height:600px;background:rgba(124,58,237,0.12);top:-200px;right:-150px;}
+body::after{width:500px;height:500px;background:rgba(236,72,153,0.10);bottom:-100px;left:-150px;animation-delay:-4s;}
+@keyframes blobMove{0%{transform:translate(0,0) scale(1)}100%{transform:translate(60px,40px) scale(1.1)}}
+
+/* ── Navbar ── */
+nav{
+  position:sticky;top:0;z-index:300;
+  height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 0 rgba(124,58,237,0.06);
+}
+.nav-logo{display:flex;align-items:center;gap:0.55rem;text-decoration:none;}
+.nav-logo-icon{width:36px;height:36px;border-radius:10px;background:var(--grad-hero);display:flex;align-items:center;justify-content:center;font-size:1.05rem;box-shadow:0 4px 12px rgba(124,58,237,0.35);}
+.nav-logo-text{font-family:var(--font-head);font-weight:700;font-size:1.2rem;background:var(--grad-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;align-items:center;gap:0.1rem;}
+.nav-link{display:flex;align-items:center;gap:0.38rem;color:var(--text2);text-decoration:none;padding:0.4rem 0.9rem;border-radius:10px;font-size:0.84rem;font-weight:600;transition:all 0.2s;}
+.nav-link:hover{background:var(--bg);color:var(--violet);}
+.nav-link.active{background:rgba(124,58,237,0.1);color:var(--violet);}
+
+/* Admin badge in nav */
+.admin-badge{display:inline-flex;align-items:center;gap:0.35rem;padding:0.25rem 0.75rem;background:rgba(124,58,237,0.1);border:1.5px solid rgba(124,58,237,0.25);border-radius:999px;font-size:0.75rem;font-weight:700;color:var(--violet);}
+
+.nav-cta{display:inline-flex;align-items:center;gap:0.45rem;padding:0.48rem 1.25rem;border-radius:10px;background:var(--grad-hero);color:#fff;font-family:var(--font-body);font-weight:700;font-size:0.84rem;border:none;cursor:pointer;text-decoration:none;box-shadow:0 4px 16px rgba(124,58,237,0.35);transition:transform 0.15s,box-shadow 0.2s,opacity 0.2s;}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(124,58,237,0.45);opacity:0.95;}
+.nav-cta-outline{display:inline-flex;align-items:center;gap:0.45rem;padding:0.45rem 1.1rem;border-radius:10px;background:transparent;color:var(--violet);font-family:var(--font-body);font-weight:700;font-size:0.84rem;border:1.5px solid var(--border2);cursor:pointer;text-decoration:none;transition:all 0.2s;}
+.nav-cta-outline:hover{background:rgba(124,58,237,0.06);}
+
+/* ── Layout ── */
+.page{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:3.5rem 2rem 6rem;}
+.page-sm{max-width:740px;}
+
+/* ── Cards ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);}
+.card-vivid{box-shadow:var(--shadow-lg);}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.65rem 1.5rem;border-radius:var(--r2);font-family:var(--font-body);font-weight:700;font-size:0.88rem;cursor:pointer;border:none;text-decoration:none;transition:transform 0.15s,box-shadow 0.2s,opacity 0.2s;}
+.btn:hover{transform:translateY(-1px);}
+.btn-primary{background:var(--grad-hero);color:#fff;box-shadow:0 4px 18px rgba(124,58,237,0.35);}
+.btn-primary:hover{box-shadow:0 6px 28px rgba(124,58,237,0.5);}
+.btn-outline{background:#fff;color:var(--violet);border:2px solid var(--border2);}
+.btn-outline:hover{border-color:var(--violet);background:rgba(124,58,237,0.04);}
+.btn-danger{background:rgba(239,68,68,0.1);color:var(--red);border:1.5px solid rgba(239,68,68,0.25);}
+
+/* ── Chips ── */
+.chip{display:inline-flex;align-items:center;gap:0.3rem;padding:0.22rem 0.75rem;border-radius:999px;font-size:0.73rem;font-weight:700;letter-spacing:0.04em;}
+.chip-normal    {background:rgba(16,185,129,0.12);color:#059669;}
+.chip-mild      {background:rgba(245,158,11,0.12);color:#d97706;}
+.chip-moderate  {background:rgba(249,115,22,0.12);color:#ea580c;}
+.chip-severe    {background:rgba(239,68,68,0.12);color:#dc2626;}
+.chip-extreme   {background:rgba(220,38,38,0.18);color:#b91c1c;}
+
+/* ── Headings ── */
+.page-eyebrow{display:inline-block;padding:0.25rem 0.85rem;border-radius:999px;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:var(--grad-hero);color:#fff;margin-bottom:1rem;box-shadow:0 2px 10px rgba(124,58,237,0.3);}
+.page-title{font-family:var(--font-head);font-size:2.5rem;font-weight:700;color:var(--text);letter-spacing:-0.03em;line-height:1.1;margin-bottom:0.5rem;}
+.page-title .grad{background:var(--grad-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.page-sub{color:var(--text2);font-size:0.94rem;margin-bottom:2.5rem;}
+
+/* ── Animations ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{transform:scale(0.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.au{animation:fadeUp 0.55s cubic-bezier(.22,1,.36,1) both;}
+.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}
+.d4{animation-delay:.24s}.d5{animation-delay:.30s}.d6{animation-delay:.36s}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+
+@media(max-width:680px){
+  nav{padding:0 1rem}
+  .nav-links .nav-link span{display:none}
+  .page{padding:2rem 1rem 4rem}
+  .page-title{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">🧠</div>
+    <span class="nav-logo-text">MindScan</span>
+  </a>
+
+  <div class="nav-links">
+    <!-- USER links — always visible -->
+    <a href="/"         class="nav-link {% if request.endpoint=='index'   %}active{% endif %}"><span>🏠</span><span>Home</span></a>
+    <a href="/wellness" class="nav-link {% if request.endpoint=='wellness'%}active{% endif %}"><span>🌿</span><span>Wellness</span></a>
+
+    <!-- ADMIN links — only visible when logged in as admin -->
+    {% if session.get('is_admin') %}
+    <a href="/analytics" class="nav-link {% if request.endpoint=='analytics'%}active{% endif %}"><span>📊</span><span>Analytics</span></a>
+    <a href="/history"   class="nav-link {% if request.endpoint=='history'  %}active{% endif %}"><span>📋</span><span>History</span></a>
+    <a href="/report"    class="nav-link {% if request.endpoint=='report'   %}active{% endif %}"><span>📄</span><span>Report</span></a>
+    {% endif %}
+  </div>
+
+  <div style="display:flex;align-items:center;gap:0.6rem;">
+    {% if session.get('is_admin') %}
+      <span class="admin-badge">🔐 Admin</span>
+      <a href="/admin/logout" class="nav-cta-outline">Logout</a>
+    {% else %}
+      <a href="/admin/login" class="nav-cta-outline">🔐 Admin</a>
+      <form action="/start" method="POST" style="margin:0">
+        <button type="submit" class="nav-cta">▶&nbsp;Begin Test</button>
+      </form>
+    {% endif %}
+  </div>
+</nav>
+
+<div>{% block content %}{% endblock %}</div>
+
+<footer style="position:relative;z-index:1;text-align:center;padding:2rem 1rem 2.5rem;color:var(--muted);font-size:0.78rem;border-top:1px solid var(--border);">
+  MindScan &nbsp;•&nbsp; DASS-21 Adaptive Assessment &nbsp;•&nbsp; Final Year Project &nbsp;•&nbsp;
+  <em style="color:var(--text3);">Not a substitute for professional diagnosis</em>
+</footer>
+</body>
+</html>

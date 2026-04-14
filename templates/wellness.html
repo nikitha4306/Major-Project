@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page">
+
+  <div class="au">
+    <div class="page-eyebrow">🌿 Module 3</div>
+    <h1 class="page-title">Wellness <span class="grad">Resources</span></h1>
+    <p class="page-sub">Evidence-based coping strategies, self-care tips & India crisis helplines</p>
+  </div>
+
+  <!-- Crisis banner -->
+  <div class="au d1 card" style="margin-bottom:2rem;padding:0;overflow:hidden;border:none;background:var(--grad-hero);box-shadow:var(--shadow-lg);">
+    <div style="padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <div style="color:#fff;">
+        <div style="font-family:var(--font-head);font-size:1.15rem;font-weight:700;margin-bottom:0.2rem;">📞 Need immediate help?</div>
+        <p style="font-size:0.85rem;opacity:0.9;margin:0;">If you or someone you know is in crisis, call a helpline now.</p>
+      </div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <a href="tel:9152987821" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 1.1rem;background:rgba(255,255,255,0.2);border:1.5px solid rgba(255,255,255,0.4);border-radius:10px;color:#fff;font-weight:700;font-size:0.84rem;text-decoration:none;">📞 iCall — 9152987821</a>
+        <a href="tel:18602662345" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 1.1rem;background:rgba(255,255,255,0.2);border:1.5px solid rgba(255,255,255,0.4);border-radius:10px;color:#fff;font-weight:700;font-size:0.84rem;text-decoration:none;">📞 Vandrevala — 1860-2662-345</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resources grid -->
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-bottom:2rem;">
+    {% for sec in sections %}
+    <div class="card card-vivid au d{{ loop.index }}" style="padding:0;overflow:hidden;">
+      <div style="padding:1.25rem 1.5rem;background:{{ sec.grad }};display:flex;align-items:center;gap:0.6rem;">
+        <span style="font-size:1.4rem;">{{ sec.icon }}</span>
+        <span style="font-family:var(--font-head);font-weight:700;font-size:1rem;color:#fff;">{{ sec.title }}</span>
+      </div>
+      {% for item in sec.tips %}
+      <div style="padding:1rem 1.5rem;{% if not loop.last %}border-bottom:1px solid var(--border);{% endif %}">
+        <div style="font-weight:700;font-size:0.87rem;color:var(--text);margin-bottom:0.25rem;">{{ item[0] }}</div>
+        <div style="font-size:0.8rem;color:var(--text2);line-height:1.55;">{{ item[1] }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- All helplines -->
+  <div class="card au" style="padding:0;overflow:hidden;margin-bottom:2rem;">
+    <div style="padding:1.1rem 1.75rem;border-bottom:1px solid var(--border);">
+      <div style="font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--text);">📞 India Mental Health Helplines</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));">
+      <div style="padding:1.1rem 1.5rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);">
+        <div style="font-weight:700;font-size:0.87rem;color:var(--text);margin-bottom:0.2rem;">iCall (TISS)</div>
+        <a href="tel:9152987821" style="display:inline-block;font-size:0.92rem;font-weight:700;color:var(--violet);text-decoration:none;margin-bottom:0.2rem;">9152987821</a>
+        <div style="font-size:0.75rem;color:var(--text3);">Mon–Sat, 8am–10pm</div>
+      </div>
+      <div style="padding:1.1rem 1.5rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);">
+        <div style="font-weight:700;font-size:0.87rem;color:var(--text);margin-bottom:0.2rem;">Vandrevala Foundation</div>
+        <a href="tel:9999666555" style="display:inline-block;font-size:0.92rem;font-weight:700;color:var(--violet);text-decoration:none;margin-bottom:0.2rem;">+91 9999666555</a>
+        <div style="font-size:0.75rem;color:var(--text3);">24/7 — any language</div>
+      </div>
+      <div style="padding:1.1rem 1.5rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);">
+        <div style="font-weight:700;font-size:0.87rem;color:var(--text);margin-bottom:0.2rem;">NIMHANS</div>
+        <a href="tel:9999666555" style="display:inline-block;font-size:0.92rem;font-weight:700;color:var(--violet);text-decoration:none;margin-bottom:0.2rem;">080-46110007</a>
+        <div style="font-size:0.75rem;color:var(--text3);">Mon–Sat, 9am–5pm</div>
+      </div>
+      <div style="padding:1.1rem 1.5rem;border-right:1px solid var(--border);">
+        <div style="font-weight:700;font-size:0.87rem;color:var(--text);margin-bottom:0.2rem;">Snehi</div>
+        <a href="tel:04424640050" style="display:inline-block;font-size:0.92rem;font-weight:700;color:var(--violet);text-decoration:none;margin-bottom:0.2rem;">044-24640050</a>
+        <div style="font-size:0.75rem;color:var(--text3);">Mon–Sat, 8am–10pm</div>
+      </div>
+      <div style="padding:1.1rem 1.5rem;border-right:1px solid var(--border);">
+        <div style="font-weight:700;font-size:0.87rem;color:var(--text);margin-bottom:0.2rem;">Arpita</div>
+        <a href="tel:08023655557" style="display:inline-block;font-size:0.92rem;font-weight:700;color:var(--violet);text-decoration:none;margin-bottom:0.2rem;">080-23655557</a>
+        <div style="font-size:0.75rem;color:var(--text3);">24/7</div>
+      </div>
+      <div style="padding:1.1rem 1.5rem;">
+        <div style="font-weight:700;font-size:0.87rem;color:var(--text);margin-bottom:0.2rem;">iCall Email</div>
+        <a href="mailto:icall@tiss.edu" style="display:inline-block;font-size:0.87rem;font-weight:700;color:var(--violet);text-decoration:none;margin-bottom:0.2rem;">icall@tiss.edu</a>
+        <div style="font-size:0.75rem;color:var(--text3);">Response in 48 hrs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom CTA -->
+  <div class="card au" style="background:var(--grad-hero);border:none;padding:2.5rem 2rem;text-align:center;box-shadow:var(--shadow-lg);">
+    <div style="font-size:2rem;margin-bottom:0.75rem;">💛</div>
+    <h3 style="font-family:var(--font-head);font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:0.5rem;">You are not alone</h3>
+    <p style="color:rgba(255,255,255,0.85);max-width:480px;margin:0 auto 1.75rem;font-size:0.9rem;line-height:1.7;">Asking for help is the bravest thing you can do. These resources are a starting point — for personalised care, always consult a qualified mental health professional.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <form action="/start" method="POST" style="margin:0;">
+        <button type="submit" style="padding:0.65rem 1.5rem;border-radius:12px;font-weight:700;font-size:0.88rem;background:rgba(255,255,255,0.95);color:var(--violet);border:none;cursor:pointer;">▶ Take Assessment</button>
+      </form>
+      <a href="/result" style="display:inline-flex;align-items:center;padding:0.65rem 1.5rem;border-radius:12px;font-weight:700;font-size:0.88rem;background:rgba(255,255,255,0.2);color:#fff;border:1.5px solid rgba(255,255,255,0.4);text-decoration:none;">📄 Last Result</a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
