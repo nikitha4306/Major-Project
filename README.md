@@ -30,6 +30,10 @@ Mental health issues like **Depression, Anxiety, and Stress** are increasing rap
 
   * Logistic Regression
   * Random Forest
+  * SVM
+  * CatBoost
+  * XGBoost
+  * MLP
 * Dataset:
 
   * DASS (Depression Anxiety Stress Scales)
